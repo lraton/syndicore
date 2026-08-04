@@ -1,0 +1,395 @@
+.syndicore-wrap {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    margin-top: 20px;
+    margin-right: 20px;
+}
+
+.syndicore-wrap .rss-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.syndicore-wrap h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0;
+    color: #1d2327;
+}
+
+.syndicore-wrap .btn-primary {
+    background: #2271b1;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background 0.2s ease;
+}
+
+.syndicore-wrap .btn-primary:hover {
+    background: #135e96;
+}
+
+.syndicore-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.syndicore-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+}
+
+.syndicore-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.syndicore-card-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    word-break: break-all;
+    line-height: 1.4;
+}
+
+.syndicore-card-status {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.syndicore-card-status.active {
+    background: #edfaee;
+    color: #008a20;
+}
+
+.syndicore-card-status.inactive {
+    background: #f6f7f7;
+    color: #50575e;
+}
+
+.syndicore-card-stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.syndicore-stat {
+    background: #f6f7f7;
+    padding: 10px;
+    border-radius: 6px;
+    flex: 1;
+    text-align: center;
+}
+
+.syndicore-stat-value {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: #2c3338;
+}
+
+.syndicore-stat-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #646970;
+    margin-top: 4px;
+}
+
+.syndicore-card-actions {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #f0f0f1;
+    padding-top: 15px;
+}
+
+.syndicore-card-actions a {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.syndicore-card-actions .edit {
+    color: #2271b1;
+}
+
+.syndicore-card-actions .delete {
+    color: #d63638;
+}
+
+/* Form Styles */
+.syndicore-form-container {
+    max-width: 100%;
+}
+
+.syndicore-form-group {
+    margin-bottom: 20px;
+}
+
+.syndicore-form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2c3338;
+}
+
+.syndicore-form-group input[type="text"],
+.syndicore-form-group input[type="url"],
+.syndicore-form-group input[type="number"],
+.syndicore-form-group textarea,
+.syndicore-form-group select {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    box-shadow: 0 0 0 transparent;
+    transition: box-shadow .1s linear;
+}
+
+.syndicore-form-group input[type="text"]:focus,
+.syndicore-form-group input[type="url"]:focus,
+.syndicore-form-group input[type="number"]:focus,
+.syndicore-form-group textarea:focus,
+.syndicore-form-group select:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+}
+
+.syndicore-validation-area {
+    display: flex;
+    gap: 10px;
+}
+
+.syndicore-validation-area input {
+    flex: 1;
+}
+
+#syndicore-validate-btn {
+    white-space: nowrap;
+}
+
+.syndicore-preview-container {
+    margin-top: 30px;
+    border-top: 1px solid #f0f0f1;
+    padding-top: 20px;
+    display: none;
+}
+
+.syndicore-preview-item {
+    background: #f6f7f7;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.syndicore-preview-item h4 {
+    margin: 0 0 10px 0;
+    font-size: 15px;
+}
+
+.syndicore-preview-item img {
+    max-width: 100px;
+    height: auto;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.syndicore-spinner {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    color: #2271b1;
+    font-weight: 500;
+}
+
+.syndicore-spinner.active {
+    display: flex;
+}
+
+@keyframes rss-spin {
+    100% { transform: rotate(360deg); }
+}
+
+.syndicore-spinner.spin::before {
+    animation: rss-spin 1s linear infinite;
+}
+
+/* Premium Modern UI Enhancements */
+.syndicore-form-container form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    align-items: start;
+}
+@media (min-width: 1024px) {
+    .syndicore-form-container form {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .rss-form-submit-area {
+        grid-column: 1 / -1;
+    }
+}
+
+.syndicore-section {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.syndicore-section-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Form Groups and Inputs */
+.syndicore-form-group {
+    margin-bottom: 24px;
+}
+.syndicore-form-group label {
+    display: block;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+.syndicore-modern-input, 
+.syndicore-form-group input[type="text"], 
+.syndicore-form-group input[type="url"], 
+.syndicore-form-group input[type="number"], 
+.syndicore-form-group select, 
+.syndicore-form-group textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px 14px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    color: #0f172a !important;
+    background: #f8fafc !important;
+    transition: all 0.2s ease !important;
+    box-shadow: none !important;
+}
+.syndicore-modern-input:focus,
+.syndicore-form-group input:focus, 
+.syndicore-form-group select:focus, 
+.syndicore-form-group textarea:focus {
+    background: #ffffff !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+    outline: none !important;
+}
+
+/* CSS Toggle Switch overrides */
+.syndicore-toggle-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+.syndicore-toggle-wrapper input[type="checkbox"] {
+    display: none !important;
+}
+.syndicore-toggle-switch {
+    position: relative;
+    width: 48px;
+    height: 26px;
+    background: #cbd5e1;
+    border-radius: 13px;
+    transition: background 0.3s ease;
+    flex-shrink: 0;
+}
+.syndicore-toggle-switch::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    background: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.syndicore-toggle-wrapper input[type="checkbox"]:checked + .syndicore-toggle-switch {
+    background: #10b981; /* Premium Green */
+}
+.syndicore-toggle-wrapper input[type="checkbox"]:checked + .syndicore-toggle-switch::after {
+    transform: translateX(22px);
+}
+.syndicore-toggle-label {
+    font-weight: 500 !important;
+    color: #334155 !important;
+    margin-bottom: 0 !important;
+}
+
+/* Validation Area */
+.syndicore-validation-area {
+    display: flex;
+    gap: 12px;
+}
+.syndicore-validation-area input {
+    flex-grow: 1;
+}
+.syndicore-validation-area button {
+    background: #2563eb !important;
+    color: white !important;
+    border: none !important;
+    padding: 10px 20px !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2) !important;
+}
+.syndicore-validation-area button:hover {
+    background: #1d4ed8 !important;
+}
+
+/* Settings Page Specifics */
+.rss-settings-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 32px;
+    max-width: 800px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+}
+.rss-settings-card .form-table th {
+    font-weight: 600;
+    padding-left: 0;
+    color: #334155;
+}
+.rss-settings-card p.description, .syndicore-section p.description {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 6px;
+}
