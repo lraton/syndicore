@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/syndicore_logo.png" alt="Syndicore Logo" width="300"/>
+</p>
+
 # Syndicore - Automated Content Syndication & Publishing for WordPress
 
 **Syndicore** is a powerful, automated content engine designed to synchronize RSS feeds and social media directly into your WordPress installation. It includes a robust Telegram Bot integration that allows you to draft, edit, and publish articles remotely.

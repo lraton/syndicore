@@ -175,7 +175,10 @@ class AdminMenu {
         $webhookStatus = get_option('telegram_webhook_status', '');
 
         echo '<div class="wrap syndicore-wrap">';
-        echo '<h1 class="wp-heading-inline">Syndicore Options</h1>';
+        echo '<div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">';
+        echo '<img src="' . esc_url(plugins_url('assets/syndicore_logo.png', dirname(__DIR__))) . '" alt="Syndicore Logo" style="height: 40px; width: auto;" />';
+        echo '<h1 class="wp-heading-inline" style="margin: 0;">Syndicore Options</h1>';
+        echo '</div>';
         echo '<hr class="wp-header-end">';
         
         echo '<div class="syndicore-form-container" style="margin-top: 20px;">';
@@ -351,8 +354,11 @@ class AdminMenu {
         echo '<div class="wrap syndicore-wrap">';
         
         // Standard WP header structure prevents notices from breaking flexbox layouts
-        echo '<h1 class="wp-heading-inline">Syndicore Integrations</h1>';
+        echo '<div style="display: flex; align-items: center; gap: 15px; margin-bottom: 10px;">';
+        echo '<img src="' . esc_url(plugins_url('assets/syndicore_logo.png', dirname(__DIR__))) . '" alt="Syndicore Logo" style="height: 40px; width: auto;" />';
+        echo '<h1 class="wp-heading-inline" style="margin: 0;">Syndicore Integrations</h1>';
         echo '<a href="?page=syndicore-integrations&action=new" class="page-title-action">Add New Integration</a>';
+        echo '</div>';
         echo '<hr class="wp-header-end">';
         
         echo '<div class="syndicore-grid" style="margin-top: 20px;">';
