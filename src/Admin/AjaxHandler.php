@@ -5,6 +5,8 @@ namespace Syndicore\Admin;
 class AjaxHandler {
     public function registerHooks() {
         add_action('wp_ajax_syndicore_validate_url', [$this, 'validateUrl']);
+        add_action('wp_ajax_syndicore_toggle_integration', [$this, 'toggleIntegration']);
+        add_action('wp_ajax_syndicore_force_sync_now', [$this, 'forceSyncNow']);
     }
 
     public function validateUrl() {
@@ -62,18 +64,66 @@ class AjaxHandler {
         ]);
     }
 
+    public function toggleIntegration() {
+        check_ajax_referer('syndicore_admin_nonce', 'nonce');
+
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error('Unauthorized');
+        }
+
+        $id = sanitize_text_field($_POST['id']);
+        $active = isset($_POST['active']) && $_POST['active'] === '1' ? 1 : 0;
+
+        $integrations = get_option('syndicore_integrations', []);
+        if (isset($integrations[$id])) {
+            $integrations[$id]['active'] = $active;
+            update_option('syndicore_integrations', $integrations);
+            wp_send_json_success(['active' => $active, 'message' => $active ? 'Integration activated' : 'Integration deactivated']);
+        }
+
+        wp_send_json_error('Integration not found.');
+    }
+
+    public function forceSyncNow() {
+        check_ajax_referer('syndicore_admin_nonce', 'nonce');
+
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error('Unauthorized');
+        }
+
+        $id = sanitize_text_field($_POST['id']);
+        $integrations = get_option('syndicore_integrations', []);
+
+        if (!isset($integrations[$id])) {
+            wp_send_json_error('Integration not found.');
+        }
+
+        $integration = $integrations[$id];
+        $processor = new \Syndicore\Sync\Processor();
+        $importedCount = $processor->syncIntegration($id, $integration);
+
+        // Refresh integrations option to get updated stats
+        $updatedIntegrations = get_option('syndicore_integrations', []);
+        $updatedInt = isset($updatedIntegrations[$id]) ? $updatedIntegrations[$id] : $integration;
+
+        $lastFetch = isset($updatedInt['last_fetch']) && $updatedInt['last_fetch'] > 0 
+            ? get_date_from_gmt(date('Y-m-d H:i:s', $updatedInt['last_fetch']), 'Y-m-d H:i') 
+            : 'Just now';
+
+        wp_send_json_success([
+            'imported' => $importedCount,
+            'found' => isset($updatedInt['articles_found']) ? $updatedInt['articles_found'] : 0,
+            'integrated' => isset($updatedInt['articles_integrated']) ? $updatedInt['articles_integrated'] : 0,
+            'last_fetch' => $lastFetch,
+            'message' => "Sync complete! Ingested {$importedCount} new article(s)."
+        ]);
+    }
+
     private function attemptSocialConversion(string $url) {
-        // Very basic attempt to convert social URLs if they are common formats
-        // Note: For true social mapping like FB, usually a 3rd party like RSS.app or fetchrss is used.
-        // If they pasted a standard URL, we might try to find an RSS link in its HTML head.
-        
-        // Example: if someone pastes a fetchrss atom feed or normal feed, it works out of the box.
-        // If it's a reddit URL like https://www.reddit.com/r/programming/
         if (preg_match('/reddit\.com\/r\/([^\/]+)\/?$/i', $url)) {
             return rtrim($url, '/') . '/.rss';
         }
 
-        // Example: YouTube Channel
         if (preg_match('/youtube\.com\/channel\/([a-zA-Z0-9_-]+)/i', $url, $matches)) {
             return 'https://www.youtube.com/feeds/videos.xml?channel_id=' . $matches[1];
         }
@@ -81,3 +131,4 @@ class AjaxHandler {
         return false;
     }
 }
+
